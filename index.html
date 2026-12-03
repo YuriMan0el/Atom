@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101419"><link rel="icon" type="image/svg+xml" href="./atom.svg">
+  <title>ATOM — Captura de movimento 3D</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="./atom.svg" alt="" width="56" height="56"><div><small>LABORATÓRIO DE VISÃO COMPUTACIONAL</small><h1>ATOM<span>.</span></h1><p>Captura de movimento em tempo real</p></div></div>
+  <div class="header-right"><div class="engine"><i></i><div><strong>BlazePose Lite</strong><small>PROCESSAMENTO LOCAL</small></div></div><div id="stats" aria-label="FPS de renderização"></div><div id="state" role="status">Câmera desligada</div></div>
+</header>
+<main>
+<section class="inputs" aria-label="Captura e processamento">
+<article><div class="label"><span class="section-name"><b>01</b> Captura</span><span class="tag">WEBCAM</span></div><div class="preview"><video id="video" playsinline muted></video><canvas id="overlay" width="320" height="240"></canvas><div id="placeholder"><div class="camera-symbol" aria-hidden="true">◎</div><span>Ative a câmera para começar</span></div><span class="corner corner-tl"></span><span class="corner corner-br"></span></div><div class="buttons"><button id="start">Ativar câmera</button><button id="stop" disabled>Parar</button></div><label class="check"><input type="checkbox" id="skeleton" checked> Mostrar articulações</label></article>
+<article><div class="label"><span class="section-name"><b>02</b> Processamento</span><span class="tag">OPENCV</span></div><canvas id="mask" width="320" height="240"></canvas><div class="buttons"><button id="background" disabled>Calibrar fundo</button></div><p id="calibration" role="status">Saia do enquadramento antes de calibrar. Recalibre se a iluminação mudar.</p></article>
+<article><div class="label"><span class="section-name"><b>03</b> Telemetria</span><span class="tag">LIVE DATA</span></div><div class="metrics"><div><strong id="points">0/17</strong><small>Pontos usados</small></div><div><strong id="activity">0%</strong><small>Máscara ativa</small></div><div><strong id="rate">0</strong><small>Inferências/s</small></div><div><strong id="tensors">—</strong><small>Tensores</small></div></div><div id="tracking" role="status">Aguardando captura</div><div id="gui"></div></article>
+</section>
+<section class="stage" aria-label="Visualização do avatar 3D">
+  <div class="stage-heading"><div><div class="eyebrow">04 / VISUALIZAÇÃO ESPACIAL</div><h2>Espelho de movimento</h2></div><span class="unit">ATOM / UNIT 01</span></div>
+  <div class="stage-tools"><button id="reset">Restaurar câmera</button><button id="front">Vista frontal</button><button id="side">Vista lateral</button><button id="fullscreen">Tela cheia</button></div>
+  <div class="viewport"><div id="scene"></div><div class="viewport-label" aria-hidden="true"><span> A / 01 </span><small>POSE 3D</small></div><div class="viewport-bottom" aria-hidden="true">X · Y · Z &nbsp; / &nbsp; REAL-TIME</div></div>
+  <div class="stage-footer"><span>Arraste para orbitar · Scroll para zoom</span><span id="shader-state">Textura: máscara OpenCV</span></div>
+  <div class="stage-settings"><label class="check"><input type="checkbox" id="shader"> Sobel GPU (bônus)</label><label class="check"><input type="checkbox" id="board" checked> Painel de processamento 3D</label></div>
+</section>
+</main>
+<footer><span><strong>ATOM</strong> / v1.0 · Projeto acadêmico independente</span><span>TensorFlow.js · OpenCV.js · Three.js</span><span>Coordenadas 3D estimadas por IA.</span></footer>
+<script type="module" src="/src/main.js"></script>
+</body></html>
