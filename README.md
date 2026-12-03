@@ -61,28 +61,7 @@ A captura preserva proporção 4:3. As coordenadas 3D do BlazePose são estimada
 
 `src/capture.js`: webcam; `src/vision`: OpenCV, adaptador, detector e filtro de sombras; `src/scene`: Three.js, avatar, IK, escala e shader; `src/main.js`: orquestração e GUI; `tests`: testes unitários sem câmera. Três luzes, materiais, geometria, OrbitControls, CanvasTexture, setAnimationLoop e stats.js. Inferências serializadas. Mats reutilizados e descartados, detector descartado no encerramento; telemetria de tensores usa `tf.memory()`. `@mediapipe/pose` permanece como dependência de compatibilidade do pacote de detecção; o runtime selecionado é exclusivamente `tfjs`. MoveNet não é instanciado.
 
-## Checklist de entrega
 
-- [ ] Confirmar disponibilidade do tema com o professor.
-- [ ] O scaffold desta base foi montado manualmente com estrutura Vanilla. Para atender literalmente à criação via `npm create vite@latest`, crie um projeto Vanilla novo com `npm create vite@latest atom-entrega -- --template vanilla` e copie os arquivos deste ZIP para a raiz, sobrescrevendo os correspondentes; mantenha o `package.json` deste projeto. Execute os comandos acima.
-- [ ] Preencher integrantes; incluir capturas reais da aplicação nesta documentação.
-- [ ] Testar npm install, dev, build e preview; confirmar desempenho >= 15 FPS no computador do laboratório.
-- [ ] Validar ao vivo: rotação 180°, mãos na cintura, cruzamento, socos, punhos, cabeça, aproximação, oclusão, pernas cortadas e alternância do shader; observar a memória durante vários minutos.
-- [ ] Criar repositório GitHub com histórico de commits de todos os integrantes.
-- [ ] Publicar Vercel/Netlify (build `npm run build`, saída `dist`); inserir links no README.
-- [ ] Gravar vídeo de 3–5 minutos e preparar demonstração de 10 minutos.
-
-## Roteiro de apresentação (10 minutos)
-
-| Tempo | Conteúdo |
-|---|---|
-| 0–1 min | Objetivo e tema |
-| 1–3 min | Webcam, OpenCV, calibração e parâmetros |
-| 3–5 min | BlazePose e coordenadas estimadas |
-| 5–7 min | Avatar, IK, oclusões, proporções, câmera orbital |
-| 7–8 min | Shader GLSL, comparação visual da máscara e das bordas |
-| 8–9 min | FPS, inferências/s, memória e limitações |
-| 9–10 min | Demonstração final / perguntas |
 
 ## Referências e autoria
 
